@@ -1,0 +1,50 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Structure
+      id: structure
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Structure
+        setup-command: sudo -H pip3 install numpy scikit-learn pandas
+        command: python3 gradient_structure_test.py
+        timeout: 5
+        max-score: 2
+    - name: Values
+      id: values
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Values
+        setup-command: sudo -H pip3 install numpy scikit-learn pandas
+        command: python3 gradient_norm_test
+        timeout: 5
+        max-score: 2
+    - name: Training
+      id: training
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Training
+        setup-command: sudo -H pip3 install numpy scikit-learn pandas
+        command: training_test.py
+        timeout: 5
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        STRUCTURE_RESULTS: "${{steps.structure.outputs.result}}"
+        VALUES_RESULTS: "${{steps.values.outputs.result}}"
+        TRAINING_RESULTS: "${{steps.training.outputs.result}}"
+      with:
+        runners: structure,values,training
