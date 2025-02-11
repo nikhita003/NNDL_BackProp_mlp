@@ -1,3 +1,4 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/3P6K1oNL)
 # Backpropagation for MLP
 
 This assignment aims to give you some practice on defining your own backpropagation for an MLP. Go over the content of the `RunScript` notebook for details. You can modify this notebook if you want to further analyze the variables created. You should only modify the `network_construct` module where specified. DO NOT modify the other scripts. `gradient_check_test` checks the dimensions of the gradients. `gradient_norm_test` checks some values of the gradients. `training_test` makes sure that your model is trained correctly.
