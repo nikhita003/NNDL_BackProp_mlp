@@ -28,7 +28,7 @@ jobs:
       with:
         test-name: Values
         setup-command: sudo -H pip3 install numpy scikit-learn pandas
-        command: python3 gradient_norm_test
+        command: python3 gradient_norm_test.py
         timeout: 5
         max-score: 2
     - name: Training
@@ -37,7 +37,7 @@ jobs:
       with:
         test-name: Training
         setup-command: sudo -H pip3 install numpy scikit-learn pandas
-        command: training_test.py
+        command: python3 training_test.py
         timeout: 5
         max-score: 2
     - name: Autograding Reporter
