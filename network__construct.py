@@ -42,12 +42,12 @@ def net_backprop(net,X,y):
     # Implementation of gradients based on backpropagation algorithm
     G = yhat-y.reshape([len(y),1])
     for k in range(len(net['W']),0,-1):
-        ### <--- START OF YOUR CODE
-        
-        G = G
+        nabla_b[k] = np.sum(G, axis=1, keepdims=True).T
+        nabla_W[k] = np.matmul(net['h'][k-1], G.T)
 
-        ### END OF YOUR CODE --->
-        
+        if k > 1:
+            G = np.matmul(net['W'][k].T, G) * sigmoidPrime(net['a'][k-1])
+  
     return nabla_b, nabla_W
 
 # Function used for training of the neural network. It updates the parameters
